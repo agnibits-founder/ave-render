@@ -14,57 +14,7 @@ jobs:
       fail-fast: false
       max-parallel: 20
       matrix:
-        include: [{"leg": "L0-f00", "name": "tukde", "bl": false, "py": false, "ff": true}, {"leg": "L0-f03", "name": "tukde", "bl": false, "py": false, "ff": true}, {"leg": "L0-f05", "name": "tukde", "bl": false, "py": false, "ff": true}, {"leg": "L0-f07", "name": "tukde", "bl": false, "py": false, "ff": true}, {"leg": "L0-f09", "name": "tukde", "bl": false, "py": false, "ff": true}, {"leg": "L0-f11", "name": "tukde", "bl": false, "py": false, "ff": true}, {"leg": "L0-f13", "name": "tukde", "bl": false, "py": false, "ff": true}, {"leg": "L0-f15", "name": "tukde", "bl": false, "py": false, "ff": true}, {"leg": "L0-f17", "name": "tukde", "bl": false, "py": false, "ff": true}, {"leg": "L0-f19", "name": "tukde", "bl": false, "py": false, "ff": true}, {"leg": "L0-f21", "name": "tukde", "bl": false, "py": false, "ff": true}, {"leg": "L0-f23", "name": "tukde", "bl": false, "py": false, "ff": true}, {"leg": "L0-f25", "name": "tukde", "bl": false, "py": false, "ff": true}, {"leg": "L0-f27", "name": "tukde", "bl": false, "py": false, "ff": true}, {"leg": "L0-f29", "name": "tukde", "bl": false, "py": false, "ff": true}, {"leg": "L0-f31", "name": "tukde", "bl": false, "py": false, "ff": true}, {"leg": "L0-f33", "name": "tukde", "bl": false, "py": false, "ff": true}, {"leg": "L0-f35", "name": "tukde", "bl": false, "py": false, "ff": true}, {"leg": "L0-f37", "name": "tukde", "bl": false, "py": false, "ff": true}, {"leg": "L0-f39", "name": "awaaz", "bl": false, "py": false, "ff": true}]
-    steps:
-      - uses: actions/checkout@v4
-      - name: ffmpeg
-        if: ${{ matrix.ff }}
-        timeout-minutes: 10
-        run: >-
-          (for u in https://github.com/sarmesh17/ave-render/releases/download/ffmpeg-n9.0/ffmpeg-n9.0-latest-linux64-gpl-9.0.tar.xz https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.0-latest-linux64-gpl-9.0.tar.xz https://github.com/sarmesh17/ave-render/releases/download/ffmpeg-linux64/ffmpeg-master-latest-linux64-gpl.tar.xz https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz; do curl -fsSL --max-time 180 --retry 3 --retry-all-errors -o /tmp/ff.txz "$u" && break;
-          done; sudo tar xJf /tmp/ff.txz --strip-components=2 -C /usr/local/bin --wildcards '*/bin/ffmpeg' '*/bin/ffprobe'
-          && ffmpeg -version | head -1)
-          || (sudo apt-get update -qq && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq ffmpeg > /dev/null)
-      - name: blender
-        if: ${{ matrix.bl }}
-        timeout-minutes: 15
-        run: |
-          mkdir -p ~/blender
-          for u in none; do
-            curl -fsSL --retry 4 --retry-all-errors --retry-delay 3 -A "Mozilla/5.0 (X11; Linux x86_64) ave-render" -o /tmp/b.txz "$u" && break
-          done
-          tar xJf /tmp/b.txz --strip-components=1 -C ~/blender
-          rm /tmp/b.txz
-          if ! ~/blender/blender --version > /tmp/v.txt 2>&1; then
-            sudo apt-get update -qq
-            sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6 libxrandr2 libxinerama1 libxcursor1 > /dev/null
-            ~/blender/blender --version > /tmp/v.txt 2>&1
-          fi
-          head -1 /tmp/v.txt
-      - uses: actions/setup-python@v5
-        if: ${{ matrix.py }}
-        with:
-          python-version: '3.12'
-      - name: python libs
-        if: ${{ matrix.py }}
-        timeout-minutes: 8
-        run: python3 -m pip install -q "numpy>=2.0" "opencv-python-headless>=4.10" pillow
-      - name: run
-        run: python3 night_runner.py ${{ matrix.leg }}
-  L1:
-    name: stage 1
-    needs: [L0]
-    if: ${{ !cancelled() }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 355
-    defaults:
-      run:
-        shell: bash
-    strategy:
-      fail-fast: false
-      max-parallel: 20
-      matrix:
-        include: [{"leg": "L1-j00", "name": "jod 1", "bl": false, "py": false, "ff": true}]
+        include: [{"leg": "L0-f01", "name": "tukde", "bl": false, "py": false, "ff": true}, {"leg": "L0-f02", "name": "tukde", "bl": false, "py": false, "ff": true}, {"leg": "L0-f04", "name": "tukde", "bl": false, "py": false, "ff": true}, {"leg": "L0-f06", "name": "tukde", "bl": false, "py": false, "ff": true}, {"leg": "L0-f08", "name": "tukde", "bl": false, "py": false, "ff": true}, {"leg": "L0-f10", "name": "tukde", "bl": false, "py": false, "ff": true}, {"leg": "L0-f12", "name": "tukde", "bl": false, "py": false, "ff": true}, {"leg": "L0-f14", "name": "tukde", "bl": false, "py": false, "ff": true}, {"leg": "L0-f16", "name": "tukde", "bl": false, "py": false, "ff": true}, {"leg": "L0-f18", "name": "tukde", "bl": false, "py": false, "ff": true}, {"leg": "L0-f20", "name": "tukde", "bl": false, "py": false, "ff": true}, {"leg": "L0-f22", "name": "tukde", "bl": false, "py": false, "ff": true}, {"leg": "L0-f24", "name": "tukde", "bl": false, "py": false, "ff": true}, {"leg": "L0-f26", "name": "tukde", "bl": false, "py": false, "ff": true}, {"leg": "L0-f28", "name": "tukde", "bl": false, "py": false, "ff": true}, {"leg": "L0-f30", "name": "tukde", "bl": false, "py": false, "ff": true}, {"leg": "L0-f32", "name": "tukde", "bl": false, "py": false, "ff": true}, {"leg": "L0-f34", "name": "tukde", "bl": false, "py": false, "ff": true}, {"leg": "L0-f36", "name": "tukde", "bl": false, "py": false, "ff": true}, {"leg": "L0-f38", "name": "tukde", "bl": false, "py": false, "ff": true}]
     steps:
       - uses: actions/checkout@v4
       - name: ffmpeg
