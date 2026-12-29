@@ -1,0 +1,29 @@
+/* shared by architecture-story, backend-sync-story, backend-flow-story: type, photo frames, chat bubbles (same as graphics/ai-expense) */
+@font-face { font-family: "Inter Tight"; src: url(e1a3bd3254f9.ttf); font-weight: 100 900; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; background: #0B0D11; overflow: hidden; }
+#stage { color: #F4EFE6; }
+#desk { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+.gl-phone > .gl-screen { background: #101311; }
+
+/* words: each row comes up from behind a straight edge */
+.say { position: absolute; visibility: hidden; white-space: nowrap; font-weight: 650; font-size: 60px; letter-spacing: -.022em; }
+.say p { position: relative; height: 1.12em; }
+.say p i { position: absolute; left: -.1em; top: -.12em; height: 1.36em; padding: 0 .3em 0 .1em; overflow: hidden; font-style: normal; }
+.say p i b { display: block; font-weight: inherit; line-height: 1.36em; }
+.say.mean { font-size: 40px; font-weight: 560; letter-spacing: -.01em; color: #DAD5CB; }
+.good { color: #3DDC84 !important; }
+.bad { color: #FF5A5F !important; }
+
+/* a framed photo */
+.pic { position: absolute; overflow: hidden; border-radius: 20px; background: #0B0D11; }
+.pic > img { position: absolute; left: 0; top: 0; width: 100%; transform-origin: 50% 50%; }
+.pic > .fall, .pic > .veil, .pic > .edge { position: absolute; inset: 0; }
+.pic > .veil { background: #0B0D11; opacity: 0; }
+.pic > .edge { border: 2px solid rgba(255,255,255,.16); border-radius: 20px; }
+
+/* question and answer on a photo */
+.msg { position: absolute; visibility: hidden; border-radius: 30px; font-family: "EA Roboto", sans-serif; color: #111B21; white-space: nowrap; padding: 14px 28px 20px; background: #FFFFFF; box-shadow: 0 14px 34px rgba(5,7,10,.42); }
+.msg h6 { font-size: 30px; line-height: 40px; font-weight: 600; color: #1A7F4E; }
+.msg p { font-size: 46px; line-height: 56px; font-weight: 500; letter-spacing: -.01em; }
+.msg.ask { background: #D9FDD3; }

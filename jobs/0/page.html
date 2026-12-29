@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="layout" content="card">
+<title>backend-flow</title>
+<!-- One question, one key. Storyboard + code: graphics_src/backend-flow-story/ ; the set is graphics_src/backend-sync-story/duo.js -->
+<link rel="stylesheet" href="../../assets/2fa220638067.css">
+<link rel="stylesheet" href="../../assets/cf2d79ad1742.css">
+<link rel="stylesheet" href="../../assets/5fc359ee13c3.css">
+<link rel="stylesheet" href="../../assets/240c62f637c3.css">
+<style>
+#server > .fall { background: linear-gradient(rgba(11,13,17,.66), rgba(11,13,17,.12) 34%, rgba(11,13,17,.12) 60%, rgba(11,13,17,.5)); }
+.say.on { font-size: 56px; }
+.say.big { font-size: 116px; font-weight: 700; letter-spacing: -.035em; }
+.msg { left: 0; top: 0; z-index: 4; }
+.msg.sum p { font-size: 76px; line-height: 84px; font-weight: 700; letter-spacing: -.03em; font-family: "EA Geist", sans-serif; }
+.inside { position: absolute; left: 0; bottom: 0; width: 100%; visibility: hidden; }
+.lid { position: absolute; left: 0; right: 0; height: 60px; background: linear-gradient(rgba(5,7,10,.6), rgba(5,7,10,0)); visibility: hidden; }
+#key { z-index: 5; filter: brightness(.82) drop-shadow(0 26px 24px rgba(3,4,6,.6)); }
+</style>
+</head>
+<body>
+<div id="stage" class="gl-stage">
+  <div id="desk">
+    <svg id="board" class="gl-svg"></svg>
+    <div id="server" class="pic place"><img src="../../assets/90cf781b7369.jpg" alt=""><div class="fall"></div><div class="veil"></div>
+      <div class="say on" id="n-req"><p>Request</p></div><div class="say on" id="n-res"><p>Response</p></div>
+      <div class="say big" id="n-api"><p>API key</p></div><div class="say mean" id="m-api"><p>your secret password</p></div>
+      <div class="say on" id="s-stay"><p><span class="good">The key stays here</span></p></div><div class="edge"></div></div>
+    <div id="kept" class="kept"><h6>Database</h6></div>
+    <div id="phone" class="gl-phone"></div>
+    <div class="msg ask" id="q1"><p>Food in November?</p></div>
+    <div class="msg sum" id="a1"><p>₹930</p></div>
+    <div class="msg ask" id="q2"><p>What is this bill for?</p></div>
+    <div class="msg" id="a2"><h6>The AI answers</h6><p>Food, ₹3,128</p></div>
+    <img id="inside" class="inside" src="../../assets/f40a50e14991.jpg" alt="">
+    <img id="key" src="../../assets/3e19322c6d6c.png" alt="">
+    <div class="say nm" id="n-client"><p>Client</p></div><div class="say nm" id="n-server"><p>Server</p></div>
+    <div class="say strip" id="s-csa"><p>Client-server architecture</p></div>
+    <div class="say strip" id="s-ai"><p>Now the app asks an AI</p></div>
+    <div class="say strip" id="s-opens"><p>The AI opens only with a key</p></div>
+    <div class="say strip" id="s-take"><p><span class="bad">Anyone can take it</span></p></div>
+    <div class="say nm" id="n-app"><p>Your app</p></div><div class="say nm" id="n-back"><p>Backend</p></div>
+  </div>
+</div>
+<script src="../../assets/a2111c8dc08e.js"></script>
+<script src="../../assets/bd06b046041f.js"></script>
+<script src="../../assets/5913625c9306.js"></script>
+<script src="../../assets/2106b6940be1.js"></script>
+<script src="../../assets/0520f0939fd3.js"></script>
+<script src="../../assets/8f107dfa159e.js"></script>
+</body>
+</html>

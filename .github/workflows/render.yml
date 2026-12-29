@@ -1,0 +1,40 @@
+name: render
+on:
+  push:
+    branches: ['job-*']
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright/python:v1.62.0-noble
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        m: [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28]
+    steps:
+      - uses: actions/checkout@v4
+      - name: ffmpeg
+        # 19 Nov 2026: ek machine pe yeh download 20+ min latka (curl ki koi seema nahi) aur poora run usi ka intezaar
+        # karta raha. Ab 2 min ki seema, phir apt; step 8 min mein khatam.
+        # Asli wajah (fails log): playwright container mein `xz` hi nahi -> `tar xJ` fail, download 3 s ka tha.
+        # Isliye .tar.xz Python (tarfile+lzma) se kholo; apt sirf aakhri raasta, 5 min ki seema ke saath.
+        timeout-minutes: 8
+        run: >-
+          (for u in https://github.com/sarmesh17/ave-render/releases/download/ffmpeg-linux64/ffmpeg-master-latest-linux64-gpl.tar.xz https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz; do curl -fsSL --max-time 120 --retry 2 --retry-all-errors -o /tmp/ff.txz "$u" && break;
+          done; python3 -c "import tarfile; t = tarfile.open('/tmp/ff.txz');
+          [(setattr(m, 'name', m.name.rsplit('/', 1)[-1]), t.extract(m, '/usr/local/bin')) for m in t.getmembers()
+          if m.name.endswith(('/bin/ffmpeg', '/bin/ffprobe'))]"
+          && ffmpeg -version | head -1)
+          || (timeout 300 apt-get update -qq && DEBIAN_FRONTEND=noninteractive timeout 300 apt-get install -y -qq ffmpeg > /dev/null)
+      - name: playwright
+        run: python3 -c "import playwright" || pip install -q --break-system-packages playwright==1.62.0
+      - name: render
+        run: python3 run_jobs.py ${{ matrix.m }} 4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r-${{ matrix.m }}
+          path: out/
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: ignore

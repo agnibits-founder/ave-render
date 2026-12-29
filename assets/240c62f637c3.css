@@ -1,0 +1,29 @@
+/* the set of backend-sync-story and backend-flow-story: one phone, one real server room beside it, one line above */
+.duo-ph { z-index: 2; }
+.place { left: 620px; top: 185px; width: 550px; height: 835px; }
+.place > img { height: 835px; }
+.place > .fall { background: linear-gradient(rgba(11,13,17,.72), rgba(11,13,17,.28) 34%, rgba(11,13,17,.2) 60%, rgba(11,13,17,.7)); }
+.say.nm { font-size: 72px; font-weight: 680; letter-spacing: -.03em; }
+.say.strip { font-size: 68px; letter-spacing: -.028em; }
+
+/* the kept expenses: the app's own rows on a white card */
+.kept { position: absolute; z-index: 3; overflow: hidden; background: #FFFFFF; border-radius: 26px; visibility: hidden; box-shadow: 0 18px 44px rgba(5,7,10,.5); }
+.kept .ea-root { background: none; }
+.kept .ea-chips, .kept .ea-fab, .kept .ea-stat, .kept .ea-gest, .kept .ea-sheet { display: none; }
+.kept > h6 { position: absolute; left: 26px; top: 16px; font-size: 50px; line-height: 58px; font-weight: 700; letter-spacing: -.03em; color: #0E110F; white-space: nowrap; }
+
+/* sign in: the app's first screen on a new phone */
+.sign { position: absolute; left: 0; top: 0; width: 412px; height: 892px; transform-origin: 0 0; background: #101311; color: #fff; font-family: "EA Geist", sans-serif; overflow: hidden; }
+.sign .st { position: absolute; left: 28px; top: 13px; font-size: 15.5px; line-height: 18px; font-weight: 600; }
+.sign .app { position: absolute; left: 28px; top: 92px; width: 84px; height: 84px; border-radius: 24px; background: #C8F250; }
+.sign .app svg { position: absolute; left: 17px; top: 17px; width: 50px; height: 50px; fill: none; stroke: #0E110F; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.sign .t { position: absolute; left: 28px; top: 198px; font-size: 52px; line-height: 58px; font-weight: 600; letter-spacing: -1.8px; }
+.sign .pg { position: absolute; left: 0; top: 296px; width: 412px; height: 620px; border-radius: 30px 30px 0 0; background: #fff; color: #0E110F; }
+.sign .ac { position: absolute; left: 24px; top: 36px; width: 364px; height: 104px; border-radius: 24px; background: #F2F3F0; }
+.sign .ac i { position: absolute; left: 18px; top: 20px; width: 64px; height: 64px; border-radius: 32px; background: #3F85FF; color: #fff; font: 600 30px/64px "EA Geist", sans-serif; text-align: center; }
+.sign .ac b { position: absolute; left: 100px; top: 20px; font-size: 27px; line-height: 34px; font-weight: 600; letter-spacing: -.4px; white-space: nowrap; }
+.sign .ac s { position: absolute; left: 100px; top: 54px; font-size: 21px; line-height: 28px; text-decoration: none; color: #6B716B; white-space: nowrap; }
+.sign .go { position: absolute; left: 24px; top: 164px; width: 364px; height: 84px; border-radius: 28px; background: #C8F250; font-size: 30px; line-height: 84px; font-weight: 600; text-align: center; letter-spacing: -.4px; }
+.duo-dot { position: absolute; left: -28px; top: -28px; width: 56px; height: 56px; border-radius: 28px; background: rgba(110,116,110,.42); border: 2px solid rgba(255,255,255,.95); box-shadow: 0 0 0 1px rgba(14,17,15,.25); visibility: hidden; }
+#key { position: absolute; left: 0; top: 0; width: 900px; height: 404px; transform-origin: 50% 50%; margin: -202px 0 0 -450px; visibility: hidden; filter: drop-shadow(0 26px 24px rgba(3,4,6,.6)); }
+#server > img { filter: brightness(1.75); }

@@ -1,0 +1,29 @@
+/* Grid look (GRID_LOOK.md): the drawing board and the parts that stand on it. Use with grid.js. */
+.gl-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; background: #0B0D11;
+  color: #F1F3F6; font-family: "Inter Tight", sans-serif; -webkit-font-smoothing: antialiased;
+  --model: #8B6CFF; --api: #4C9DFF; --data: #3DDC84; --stop: #FF5A5F; --surface: #14181F; --edge: rgba(255,255,255,.14); --soft: #A9B1BD; }
+.gl-world { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+.gl-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; fill: none; pointer-events: none; }
+.gl-svg path { stroke-linecap: round; stroke-linejoin: round; }
+
+/* surface: position + size inline (on grid lines); --c = its colour */
+.gl-card { position: absolute; background: var(--surface); border-radius: 20px; }
+.gl-card > .gl-edge { position: absolute; inset: 0; border: 2px solid var(--edge); border-radius: 20px; }
+.gl-card > .gl-in { position: absolute; inset: 0; }
+.gl-line { position: absolute; white-space: nowrap; line-height: 1; margin-top: -.864em; }   /* top = the BASELINE, on a grid line (Inter metrics) */
+.gl-name { font-size: 52px; font-weight: 680; letter-spacing: -.02em; }
+.gl-help { font-size: 31px; font-weight: 500; letter-spacing: -.005em; color: var(--soft); }
+
+/* what travels: a small opaque thing, centred on its point */
+.gl-tag { position: absolute; left: 0; top: 0; height: 48px; padding: 0 18px; border-radius: 12px; font-size: 30px; line-height: 48px; font-weight: 600;
+  letter-spacing: -.01em; white-space: nowrap; visibility: hidden; transform-origin: 50% 50%; box-shadow: 0 6px 16px rgba(11,13,17,.3); }
+.gl-tag.paper { background: #EDE7DA; color: #1B1D22; border-radius: 5px; font: 500 28px/48px "JetBrains Mono", monospace; letter-spacing: 0; }
+.gl-tag.app { background: #FFFBFF; color: #1C1A21; }
+.gl-tag.food { background: #6442D6; color: #fff; }
+
+/* the phone: size from GL.phone */
+.gl-phone { position: absolute; background: #14181F; }
+.gl-phone > .gl-screen { position: absolute; overflow: hidden; background: #F5EFFB; }
+.gl-phone > .gl-rim { position: absolute; inset: 0; border: 2px solid rgba(255,255,255,.26); }
+.gl-phone > .gl-shade { position: absolute; inset: 0; background: #0B0D11; opacity: 0; }
+.gl-phone .gl-lens { position: absolute; left: 50%; top: 13px; width: 20px; height: 20px; margin-left: -10px; border-radius: 10px; background: #0B0D11; }
